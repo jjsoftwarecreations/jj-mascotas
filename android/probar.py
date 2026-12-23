@@ -1,5 +1,5 @@
-"""Usa JJ Mascotas en un emulador como una persona: carga el ejemplo, sigue una emergencia con su cronómetro, reinicia el
-teléfono, deja sonar la alarma sin haberlo desbloqueado y comprueba que nada quede legible en el disco.
+"""Usa JJ Mascotas en un emulador como una persona: carga el ejemplo, sigue una emergencia con su cronómetro, toma una foto,
+saca una copia y la vuelve a traer, reinicia el teléfono y deja sonar la alarma sin haberlo desbloqueado.
 
 Uso: python3 android/probar.py build/JJ_Mascotas.apk [carpeta para las capturas]
 """
@@ -54,6 +54,43 @@ if t.paquete in t.arriba():  # si hay más de un número, primero pregunta a cu�
 t.comprueba(re.search('dialer|contacts', t.arriba()), f'No se abrió el marcador: {t.arriba()}')
 t.foto('marcador')
 
+# ---- una foto con la cámara, con la silueta de la primera encima
+t.cerrar_de_golpe()
+t.abrir()
+t.espera(titulo)
+t.toca('^Tomar$')
+for _ in range(15):  # la cámara simulada tarda en encender
+    t.toca('^Tomar la foto$')
+    time.sleep(2)
+    if 'Usar esta' in t.textos():
+        break
+t.foto('camara')
+t.toca('^Usar esta$')
+t.espera('Desde la foto anterior')
+t.foto('cinco-preguntas')
+
+# ---- una copia fuera del teléfono, y de vuelta
+CLAVE = 'mesa-lluvia-naranja'
+t.cerrar_de_golpe()
+t.abrir()
+t.espera(titulo)
+t.toca('^Ajustes$')
+t.toca('^Respaldo')
+t.toca('^Respaldar ahora$')
+t.espera('Una clave para tus copias')
+t.escribe(CLAVE, CLAVE)
+t.toca('^Ya las anoté$', segundos=120)
+t.toca('(?i)^save$')
+t.espera('con tu clave', '', segundos=120)
+t.foto('copia-guardada')
+t.toca('^Traer una copia$')
+t.toca('^Elegir el archivo$')
+t.toca(r'\.respaldo$', '')
+t.espera('Abrir la copia')
+t.escribe(CLAVE)
+t.espera('Listo: ya está todo aquí', '', segundos=120)
+t.foto('copia-traida')
+
 # ---- se reinicia, nadie lo desbloquea y la alarma suena igual
 t.poner_pin()
 t.reiniciar()
@@ -85,4 +122,4 @@ t.tecla('BACK')
 time.sleep(2)
 t.comprueba(t.paquete not in t.arriba(), 'Atrás no salió de la app')
 t.foto('fin')
-print(f'Android {t.version} con WebView {t.navegador}: del botón rojo al primer paso, {tardo:.0f} s contando la lectura de la pantalla. La alarma sonó después de reiniciar, sin desbloquear, y la respuesta llegó a la app.')
+print(f'Android {t.version} con WebView {t.navegador}: del botón rojo al primer paso, {tardo:.0f} s contando la lectura de la pantalla. La cámara tomó la foto, la copia salió y volvió, y la alarma sonó después de reiniciar, sin desbloquear.')
