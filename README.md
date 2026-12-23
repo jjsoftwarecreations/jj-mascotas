@@ -73,7 +73,7 @@ npm run prueba:android  # la parte de Android, sin teléfono
 - **Del contenido:** cada paso con su fuente, su dibujo y una salida. A un conejo nunca se le propone vomitar.
 - **De las pantallas:** recorren la app en Chrome como una persona y miden el contraste, el tamaño de la letra y el de los botones.
 - **De Android:** cifrado, copias, alarmas y lo que la página puede pedir.
-- **En un emulador:** con Android 13, 14 y 15 siguen una emergencia, dejan sonar una alarma con el teléfono bloqueado, lo reinician y revisan que en el disco no se lea nada.
+- **En un emulador:** con Android 13, 14 y 15 siguen una emergencia, reinician el teléfono, dejan sonar la alarma sin haberlo desbloqueado y revisan que en el disco no se lea nada.
 
 Corren en GitHub Actions. Si pasan, la demostración se publica sola.
 

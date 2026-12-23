@@ -8,6 +8,8 @@ Lo que hubo que decidir al construirla, y por qué quedó así.
 - **El peso vale 30 días.** Después no calcula y pide pesarla otra vez. Si una alarma cae más allá de ese plazo, lo dice en vez de dar una dosis con un peso viejo.
 - **Las alarmas se ponen con 60 días de adelanto.** Android limita cuántas puede tener una app. Dos días antes de que se acaben, un aviso pide abrirla.
 - **Suena hasta tres veces,** cada diez minutos, y después queda como un aviso sin contestar.
+- **Lo que se queda en la pantalla de bloqueo no suena, pero tampoco es «silencioso»:** a esos avisos, muchos teléfonos los esconden de ahí.
+- **Si el teléfono se reinicia de madrugada, la alarma suena igual,** aunque nadie lo haya desbloqueado. Por eso la agenda guarda solo lo que se puede ver bloqueado.
 
 ## Emergencias
 
@@ -34,5 +36,6 @@ Lo que hubo que decidir al construirla, y por qué quedó así.
 
 - **Sin Gradle.** El APK sale de las herramientas del SDK en unos segundos, y el código Java evita lo que obligaría a más.
 - **Los textos no van dentro del código.** Una guía se corrige sin tocar ninguna pantalla.
+- **Sirve con un navegador interno desde la versión 100.** Lo más antiguo que se probó es la 102. Si el del teléfono es más viejo, la app dice cómo actualizarlo.
 - **La versión del navegador es una demostración:** guarda en IndexedDB y sin cifrar.
 - **Las guías envejecen.** La app guarda la fecha en que se leyeron las fuentes y al año pide actualizarlas.
