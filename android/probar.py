@@ -50,8 +50,8 @@ t.toca('^Llamar$')
 time.sleep(2)
 if t.paquete in t.arriba():  # si hay más de un número, primero pregunta a cuál
     t.toca('Dra. Vera', '')
-    time.sleep(2)
-t.comprueba(re.search('dialer|contacts', t.arriba()), f'No se abrió el marcador: {t.arriba()}')
+t.espera_arriba('dialer|contacts')
+time.sleep(3)
 t.foto('marcador')
 
 # ---- una foto con la cámara, con la silueta de la primera encima
