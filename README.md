@@ -16,7 +16,7 @@ Luna, Copo y Milo son inventados, igual que sus veterinarios y sus teléfonos.
 
 ## Qué hace
 
-- **Un botón rojo en todas las pantallas.** Tres toques hasta el primer paso: quién, qué le pasó y qué hacer. Son 31 guías para perros, gatos, conejos y otras especies, con dibujos, cronómetro y ritmo para la reanimación.
+- **Un botón rojo siempre a mano.** Tres toques hasta el primer paso: quién, qué le pasó y qué hacer. Son 31 guías para perros, gatos, conejos y otras especies, con dibujos, cronómetro y ritmo para la reanimación.
 - **Los pasos cambian con cada mascota.** Con su peso calcula si el chocolate que comió ya es una emergencia; por su especie sabe que a un conejo no se le puede hacer vomitar.
 - **Medicinas con alarma.** El veterinario receta los miligramos por kilo y la app hace la cuenta y la dibuja en una jeringa. Suena como un despertador, aunque el teléfono esté bloqueado o recién encendido.
 - **Heridas día por día.** Cada foto se toma con la anterior encima para que quede igual, y se comparan deslizando el dedo.
